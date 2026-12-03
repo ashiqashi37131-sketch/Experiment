@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="SKYBREAK — a 3D floating-island multiplayer exploration arena.">
+  <title>SKYBREAK — The Last Island</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="viewport" aria-label="3D game view"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skybreak home"><span class="brand-mark">✦</span> SKYBREAK <small>THE LAST ISLAND</small></a>
+      <div class="top-actions">
+        <span id="connection-status" class="status-pill">● SOLO EXPLORATION</span>
+        <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-live="polite">
+      <div class="stat-card"><span class="eyebrow">ENERGY SHARDS</span><strong id="score">000</strong></div>
+      <div class="stat-card center-stat"><span class="eyebrow">ISLAND COLLAPSE</span><strong id="timer">03:00</strong><span id="zone-label">SAFE ZONE STABLE</span></div>
+      <div class="stat-card right-stat"><span class="eyebrow">EXPLORERS</span><strong id="players-count">1</strong></div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="panel-title">FIELD INTEL <span>LIVE</span></div>
+      <p><i class="dot cyan"></i> Collect glowing shards</p>
+      <p><i class="dot violet"></i> Find portals between islands</p>
+      <p><i class="dot amber"></i> Stay inside the shrinking ring</p>
+      <div class="ability-row"><span>DASH</span><strong id="dash-state">READY · SHIFT</strong></div>
+      <div class="ability-row"><span>JUMP</span><strong>SPACE</strong></div>
+    </aside>
+
+    <div class="crosshair" aria-hidden="true"><span></span></div>
+    <div id="toast" role="status"></div>
+
+    <section class="lobby-card" id="lobby">
+      <div class="lobby-kicker">A NEW KIND OF ARENA</div>
+      <h1>THE SKY<br><em>IS FALLING.</em></h1>
+      <p>Explore floating worlds. Gather energy. Outlast the collapsing islands.</p>
+      <button id="play-button" class="primary-button">ENTER THE ISLAND <span>→</span></button>
+      <div class="online-box">
+        <div class="online-heading">PLAY WITH FRIENDS <span>P2P ONLINE</span></div>
+        <button id="host-button" class="secondary-button">CREATE A ROOM</button>
+        <div class="join-row"><input id="room-code" type="text" maxlength="40" placeholder="Enter host room ID" aria-label="Host room ID"><button id="join-button" class="secondary-button">JOIN</button></div>
+        <div id="room-info" class="room-info">Create a room and share your ID with a friend.</div>
+      </div>
+      <div class="lobby-foot">WASD MOVE · MOUSE LOOK · SPACE JUMP · SHIFT DASH</div>
+    </section>
+
+    <section id="mobile-controls" aria-label="Touch controls">
+      <div class="move-pad">
+        <button data-key="KeyW" class="touch-key up">▲</button>
+        <button data-key="KeyA" class="touch-key left">◀</button>
+        <button data-key="KeyS" class="touch-key down">▼</button>
+        <button data-key="KeyD" class="touch-key right">▶</button>
+      </div>
+      <div class="action-pad">
+        <button data-key="Space" class="touch-key jump">JUMP</button>
+        <button data-key="ShiftLeft" class="touch-key dash">DASH</button>
+      </div>
+    </section>
+
+    <footer class="bottom-hint"><span>✦</span> THE WORLD CHANGES EVERY SECOND</footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

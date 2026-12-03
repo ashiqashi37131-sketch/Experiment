@@ -1,0 +1,11 @@
+{
+  "name": "skybreak-last-island",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/main.js"
+  },
+  "description": "A browser-based 3D floating-island exploration arena."
+}
